@@ -1,8 +1,8 @@
 # Mosaic QuickCam
 
-**[⬇ Download the latest Android APK](https://github.com/AblemanMosaic/mosaic-quickcam/releases/latest/download/MosaicQuickCam.apk)**
+**APK status:** An installable Android APK has not been released yet. The download button will appear here when the first signed GitHub Release is published.
 
-Mosaic QuickCam is a small Android camera app focused on a fast path from launch to capture. The download link becomes active when the first GitHub Release is published. On Android 10 or later, open the downloaded APK and follow Android's prompt to allow installation from your browser or Files app.
+Mosaic QuickCam is a small Android camera app focused on a fast path from launch to capture. Once an APK is available, Android 10 or later can open it and follow Android's prompt to allow installation from the browser or Files app.
 
 The app offers single photos, Burst, Interval, Stop Motion, Merged Burst, video recording, a Now/Gallery/Kept roll, and project and photo review. Captures remain in the phone's media library. Backup to a folder chosen through Android's system picker is optional; provider support, including MEGA, must be checked on the phone. See [privacy and storage](docs/PRIVACY.md).
 
