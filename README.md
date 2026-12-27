@@ -4,7 +4,7 @@
 
 Mosaic QuickCam is a small Android camera app focused on a fast path from launch to capture. On Android 10 or later, open the downloaded APK and follow Android's prompt to allow installation from the browser or Files app.
 
-The app offers single photos, Burst, Interval, Stop Motion, Merged Burst, video recording, a Now/Gallery/Kept roll, and project and photo review. Captures remain in the phone's media library. Backup to a folder chosen through Android's system picker is optional; provider support, including MEGA, must be checked on the phone. See [privacy and storage](docs/PRIVACY.md).
+The app offers single photos, Burst, Interval, Stop Motion, Merged Burst, video recording, a Now/Gallery/Kept roll, and project and photo review. Interval mode shows its effective spacing and planned first-to-last span for the selected shot count. Captures remain in the phone's media library. Backup to a folder chosen through Android's system picker is optional; provider support, including MEGA, must be checked on the phone. See [privacy and storage](docs/PRIVACY.md).
 
 ## Source and builds
 

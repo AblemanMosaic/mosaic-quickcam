@@ -17,6 +17,13 @@ public final class QuickCamPolicyCheck {
         require(QuickCamPolicy.normalizeMergedCount(6) == 3, "invalid merged count falls back");
         require(QuickCamPolicy.normalizeSpacingCode(255) == 2, "invalid spacing falls back");
         require(QuickCamPolicy.spacingMillis(4) == 2000, "spacing code to milliseconds");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(2, 4) == 1500, "four frames span three gaps");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(4, 1) == 0, "one frame has zero span");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(3, 0) == -1, "open-ended span is unknown");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(99, 4) == 1500, "span uses effective cadence");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(1, 30) == 7250, "selected count span");
+        require(QuickCamPolicy.plannedIntervalSpanMillis(4, Integer.MAX_VALUE) == 4294967292000L,
+                "large planned span does not overflow");
         for (int count : new int[]{6, 10, 20, 30}) {
             int[] expected = new int[count];
             for (int i = 0; i < count; i++) expected[i] = i;

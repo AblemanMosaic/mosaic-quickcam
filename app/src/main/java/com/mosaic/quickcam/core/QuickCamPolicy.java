@@ -49,6 +49,12 @@ public final class QuickCamPolicy {
         }
     }
 
+    /** Planned time between the first and last frame; -1 means no finite count was supplied. */
+    public static long plannedIntervalSpanMillis(int spacingCode, int frameCount) {
+        if (frameCount <= 0) return -1L;
+        return ((long) frameCount - 1L) * spacingMillis(spacingCode);
+    }
+
     public static int[] burstSchedule(int count) {
         if (normalizeBurstCount(count) != count) throw new IllegalArgumentException("Unsupported burst count");
         int[] sequence = new int[count];

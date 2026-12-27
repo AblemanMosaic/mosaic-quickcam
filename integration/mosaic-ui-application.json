@@ -573,8 +573,8 @@
                 "node_id": "capture.interval",
                 "semantics": {
                   "role": "button",
-                  "name": "Interval spacing",
-                  "description": "Choose spacing between Interval mode shots",
+                  "name": "Interval spacing and planned span",
+                  "description": "Shows effective spacing and the planned time from first to last Interval shot; tap to choose spacing",
                   "focusable": true,
                   "actions": [
                     "activate"
@@ -588,7 +588,16 @@
                     1000,
                     2000
                   ],
-                  "policy_command": 6
+                  "policy_command": 6,
+                  "preview_operation_id": "capture.interval.preview.v1",
+                  "preview_inputs": [
+                    "spacing_code",
+                    "frame_count"
+                  ],
+                  "planned_span_formula": "(frame_count - 1) * effective_spacing_ms",
+                  "open_ended_preview": "spacing_only",
+                  "android_consumer": "QuickCamPolicy.plannedIntervalSpanMillis",
+                  "android_accessibility": "content_description"
                 },
                 "operation_ref": "capture.interval",
                 "children": []

@@ -326,6 +326,7 @@ public final class QuickCamActivity extends Activity {
     private int burstLength;
     private int mergedLength;
     private volatile int captureMode; // 0 Single, 1 Burst, 2 Interval, 3 Stop Motion, 4 Merged Burst
+    private int intervalCode;
     private volatile int intervalMs;
     private volatile int photoMegapixels;
     private volatile int videoHeight;
@@ -347,7 +348,8 @@ public final class QuickCamActivity extends Activity {
         manager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
         burstLength = QuickCamPolicy.normalizeBurstCount(getPreferences(0).getInt("burst_length", QuickCamPolicy.defaultBurstCount()));
         mergedLength = QuickCamPolicy.normalizeMergedCount(getPreferences(0).getInt("merged_length", QuickCamPolicy.defaultMergedCount()));
-        intervalMs = QuickCamPolicy.spacingMillis(getPreferences(0).getInt("interval_code", 2));
+        intervalCode = QuickCamPolicy.normalizeSpacingCode(getPreferences(0).getInt("interval_code", 2));
+        intervalMs = QuickCamPolicy.spacingMillis(intervalCode);
         photoMegapixels = getPreferences(0).getInt("photo_mp", 12);
         videoHeight = getPreferences(0).getInt("video_height", 1080);
         jpegBytesPerPixel = getPreferences(0).getFloat("jpeg_bytes_per_pixel", 0f);
@@ -1601,9 +1603,9 @@ public final class QuickCamActivity extends Activity {
             PopupMenu menu = new PopupMenu(this, hudIntervalButton);
             for (int ms : new int[]{250, 500, 1000, 2000}) menu.getMenu().add(ms + " ms").setOnMenuItemClickListener(item -> {
                 int code = ms == 250 ? 1 : ms == 1000 ? 3 : ms == 2000 ? 4 : 2;
-                intervalMs = QuickCamPolicy.spacingMillis(QuickCamPolicy.normalizeSpacingCode(code));
+                intervalCode = QuickCamPolicy.normalizeSpacingCode(code);
+                intervalMs = QuickCamPolicy.spacingMillis(intervalCode);
                 getPreferences(0).edit().putInt("interval_code", code).apply();
-                hudIntervalButton.setText("Interval\n" + ms + " ms");
                 updateModeButton();
                 return true;
             });
@@ -1718,7 +1720,11 @@ public final class QuickCamActivity extends Activity {
         else if (captureMode == 2) hudCountButton.setText("Count\n" + burstLength + " shots");
         else if (captureMode == 4) hudCountButton.setText("Merge\n" + mergedLength + " frames");
         hudCountButton.setContentDescription(captureMode == 4 ? "Choose merged frames" :
-                captureMode == 2 ? "Choose Interval shot count" : "Choose Burst shot count");
+                captureMode == 2 ? "Choose Interval shot count. Currently " + burstLength +
+                        " shots every " + intervalMs + " milliseconds; planned first-to-last span " +
+                        QuickCamPolicy.plannedIntervalSpanMillis(intervalCode, burstLength) + " milliseconds" :
+                        "Choose Burst shot count");
+        updateIntervalPreview();
         FrameLayout.LayoutParams closePosition = (FrameLayout.LayoutParams) hudCloseButton.getLayoutParams();
         boolean single = captureMode == 0;
         closePosition.gravity = (single ? Gravity.START : Gravity.END) | Gravity.TOP;
@@ -1923,21 +1929,48 @@ public final class QuickCamActivity extends Activity {
     }
 
     private void updateModeButton() {
+        long intervalSpan = QuickCamPolicy.plannedIntervalSpanMillis(intervalCode, burstLength);
         String label = captureMode == 1 ? "Burst " + burstLength : captureMode == 2 ?
-                "Interval " + burstLength : captureMode == 3 ? "Stop Motion" :
+                "Interval " + burstLength + "\n" + intervalMs + "ms · " + shortIntervalSpan(intervalSpan) :
+                captureMode == 3 ? "Stop Motion" :
                 captureMode == 4 ? "Merged " + mergedLength : "Single Shot";
         modeButton.setText(label);
-        modeButton.setContentDescription((captureMode == 4 ? "Merged Burst " + mergedLength : label.replace('\n', ' ')) + " mode. Tap for next mode. Hold and slide up to choose " +
-                (captureMode == 4 ? "3, 7, 10, 20, or 30 frames" : "6, 10, 20, or 30 shots"));
+        modeButton.setTextSize(captureMode == 2 ? 12 : 14);
+        modeButton.setContentDescription(captureMode == 2 ?
+                "Interval mode. " + burstLength + " shots every " + intervalMs +
+                        " milliseconds; planned first-to-last span " + intervalSpan +
+                        " milliseconds. Tap for next mode. Hold and slide up to choose 6, 10, 20, or 30 shots" :
+                (captureMode == 4 ? "Merged Burst " + mergedLength : label.replace('\n', ' ')) +
+                        " mode. Tap for next mode. Hold and slide up to choose " +
+                        (captureMode == 4 ? "3, 7, 10, 20, or 30 frames" : "6, 10, 20, or 30 shots"));
         icon(modeButton, captureMode == 1 || captureMode == 2 || captureMode == 4 ?
                 QuickCamIcon.Shape.SIX_CAMERAS : QuickCamIcon.Shape.CAMERA);
         photoButton.setContentDescription(captureMode == 1 ? "Take " + burstLength + " photos quickly" :
-                captureMode == 2 ? "Take " + burstLength + " photos " + intervalMs + " milliseconds apart" :
+                captureMode == 2 ? "Take " + burstLength + " photos " + intervalMs +
+                        " milliseconds apart; planned first-to-last span " + intervalSpan + " milliseconds" :
                 captureMode == 3 ? "Take a stop motion frame" :
                 captureMode == 4 ? "Take " + mergedLength + " frames and save one merged image" : "Take a photo");
         updateHudForMode();
         if (captureMode == 3) refreshGhost();
         else hideGhost();
+    }
+
+    private void updateIntervalPreview() {
+        if (hudIntervalButton == null) return;
+        long span = QuickCamPolicy.plannedIntervalSpanMillis(intervalCode, burstLength);
+        hudIntervalButton.setText("Interval\n" + intervalMs + " ms\n" + shortIntervalSpan(span) + " span");
+        hudIntervalButton.setContentDescription("Interval spacing " + intervalMs + " milliseconds. " +
+                burstLength + " shots; planned first-to-last span " + span +
+                " milliseconds. Tap to choose spacing");
+    }
+
+    private static String shortIntervalSpan(long millis) {
+        if (millis < 0) return "open";
+        long seconds = millis / 1000;
+        int hundredths = (int) ((millis % 1000) / 10);
+        if (hundredths == 0) return seconds + "s";
+        if (hundredths % 10 == 0) return seconds + "." + hundredths / 10 + "s";
+        return seconds + "." + (hundredths < 10 ? "0" : "") + hundredths + "s";
     }
 
     private void chooseBurstLength(int count) {
