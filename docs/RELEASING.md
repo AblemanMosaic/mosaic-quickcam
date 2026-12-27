@@ -1,6 +1,6 @@
 # Publishing an Android release
 
-After the first signed release is published, replace the README's APK status with a download button linking to `https://github.com/AblemanMosaic/mosaic-quickcam/releases/latest/download/MosaicQuickCam.apk`. Keep that exact repository name and asset name on each published stable release. The release workflow creates a **draft** release; publishing the draft is a separate human review step.
+The public README links to `https://github.com/AblemanMosaic/mosaic-quickcam/releases/latest/download/MosaicQuickCam.apk`. Keep that exact repository name and asset name on each published stable release. The release workflow creates a **draft** release; publishing the draft is a separate human review step.
 
 ## One-time setup
 
