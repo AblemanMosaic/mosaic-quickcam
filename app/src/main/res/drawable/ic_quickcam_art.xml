@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap android:src="@drawable/mosaic_rainbow_sun" android:gravity="fill" />
+    </item>
+    <item>
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="1024dp" android:height="1024dp"
+            android:viewportWidth="100" android:viewportHeight="100">
+            <group android:pivotX="50" android:pivotY="50" android:scaleX="2.35" android:scaleY="2.35">
+            <path android:fillColor="#FF000000" android:fillType="evenOdd"
+                android:pathData="M36,43 C34,43 33,45 33,47 L33,61 C33,63 35,65 37,65 L63,65 C65,65 67,63 67,61 L67,47 C67,45 65,43 63,43 L57,43 L55,39 C54.5,38 53.5,37.5 52,37.5 L45,37.5 C43.5,37.5 42.5,38 42,39 L40,43 Z M50,45 A8,8 0,1 0,50 61 A8,8 0,1 0,50 45 Z" />
+            </group>
+        </vector>
+    </item>
+</layer-list>

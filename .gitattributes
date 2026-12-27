@@ -1,0 +1,4 @@
+mosaic/*.calima text eol=lf
+mosaic/*.hlir text eol=lf
+integration/mosaic-ui-application.json text eol=lf
+gradlew text eol=lf

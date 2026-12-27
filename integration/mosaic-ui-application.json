@@ -1,0 +1,1326 @@
+{
+  "application_id": "com.mosaic.quickcam",
+  "declared_operation_ids": [
+    "review.scope",
+    "backup.file.export",
+    "backup.file.restore",
+    "backup.folder.choose",
+    "backup.folder.export",
+    "backup.folder.disconnect",
+    "backup.live.toggle",
+    "backup.live.restore",
+    "review.filter",
+    "camera.switch",
+    "capture.shutter",
+    "capture.mode",
+    "video.toggle",
+    "video.pause",
+    "review.previous",
+    "review.next",
+    "review.keep",
+    "review.close",
+    "review.video.play",
+    "review.video.pause",
+    "review.video.stop",
+    "camera.preview.focus",
+    "camera.hud.toggle",
+    "camera.photo.quality",
+    "camera.video.quality",
+    "capture.interval",
+    "camera.grid",
+    "capture.motion.preview",
+    "camera.hud.close",
+    "review.edit.open",
+    "review.edit.crop",
+    "review.edit.rotate",
+    "review.edit.look",
+    "review.edit.save",
+    "review.edit.cancel",
+    "review.gallery.position",
+    "capture.motion.new",
+    "review.project.open",
+    "review.project.play",
+    "review.project.pause",
+    "review.project.loop",
+    "review.project.seek",
+    "review.project.timing",
+    "review.project.frame_menu",
+    "review.project.save",
+    "review.project.discard",
+    "review.project.cancel_exit",
+    "review.album.create",
+    "review.album.add",
+    "camera.hud.opacity",
+    "review.project.preview.play",
+    "review.project.preview.stop"
+  ],
+  "lifecycle": {
+    "schema": "mosaic.ui.std.lifecycle-binding.v0.1",
+    "initial_view": "camera",
+    "operation_controls": {
+      "cancel_key": null,
+      "progress_key": null
+    },
+    "operation_classes": {
+      "NAVIGATE": [],
+      "LONG_RUNNING": [],
+      "CANCEL": [],
+      "TOGGLE_DISCLOSURE": [],
+      "HOST_WITHHELD": [
+        "review.scope",
+        "backup.file.export",
+        "backup.file.restore",
+        "backup.folder.choose",
+        "backup.folder.export",
+        "backup.folder.disconnect",
+        "backup.live.toggle",
+        "backup.live.restore",
+        "review.filter",
+        "camera.switch",
+        "capture.shutter",
+        "capture.mode",
+        "video.toggle",
+        "video.pause",
+        "review.previous",
+        "review.next",
+        "review.keep",
+        "review.close",
+        "review.video.play",
+        "review.video.pause",
+        "review.video.stop",
+        "camera.preview.focus",
+        "camera.hud.toggle",
+        "camera.photo.quality",
+        "camera.video.quality",
+        "capture.interval",
+        "camera.grid",
+        "capture.motion.preview",
+        "camera.hud.close",
+        "review.edit.open",
+        "review.edit.crop",
+        "review.edit.rotate",
+        "review.edit.look",
+        "review.edit.save",
+        "review.edit.cancel",
+        "review.gallery.position",
+        "capture.motion.new",
+        "review.project.open",
+        "review.project.play",
+        "review.project.pause",
+        "review.project.loop",
+        "review.project.seek",
+        "review.project.timing",
+        "review.project.frame_menu",
+        "review.project.save",
+        "review.project.discard",
+        "review.project.cancel_exit",
+        "review.album.create",
+        "review.album.add",
+        "camera.hud.opacity",
+        "review.project.preview.play",
+        "review.project.preview.stop"
+      ]
+    },
+    "status_templates": {
+      "initial": "Opening camera",
+      "queued": "{operation_phrase} queued",
+      "progress": "{stage_phrase} {percent} {mm}:{ss}",
+      "terminal": "{operation} {terminal} {message}",
+      "cancelled": "{operation} cancelled"
+    },
+    "progress_default_stage": "working"
+  },
+  "tree": {
+    "kind": "WINDOW",
+    "node_id": "quickcam.window",
+    "semantics": {
+      "role": "window",
+      "name": "Mosaic QuickCam",
+      "description": "Camera and recent shots",
+      "focusable": false,
+      "actions": []
+    },
+    "props": {
+      "view": "camera"
+    },
+    "children": [
+      {
+        "kind": "PANEL",
+        "node_id": "quickcam.camera",
+        "semantics": {
+          "role": "group",
+          "name": "Camera controls",
+          "description": "",
+          "focusable": false,
+          "actions": []
+        },
+        "props": {
+          "view": "camera",
+          "android_binding": "QuickCamActivity.buildUi"
+        },
+        "children": [
+          {
+            "kind": "STATUS",
+            "node_id": "camera.status",
+            "semantics": {
+              "role": "status",
+              "name": "Camera status",
+              "description": "Announces camera state and estimated remaining photos and video minutes",
+              "focusable": false,
+              "actions": []
+            },
+            "props": {
+              "android_binding": "status",
+              "accessibility_live_region": "POLITE",
+              "capacity_binding": "remainingCapacity",
+              "capacity_refresh_ms": 10000,
+              "capacity_is_estimate": true,
+              "capacity_layout": "RIGHT_OF_STATUS"
+            },
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.scope",
+            "semantics": {
+              "role": "button",
+              "name": "Now, Gallery or Kept",
+              "description": "Choose current-session, recent album or kept media",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "scopeButton",
+              "values": [
+                "Now",
+                "Gallery",
+                "Kept"
+              ],
+              "initial_value": "Now",
+              "gallery_load": "AFTER_FIRST_PREVIEW_BACKGROUND",
+              "thumbnail_prewarm_count": 12,
+              "kept_tile_border": "NONE",
+              "secure_launch": "HIDDEN_UNTIL_UNLOCK"
+            },
+            "operation_ref": "review.scope",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.file.export",
+            "semantics": {"role": "button", "name": "Back up Kept", "description": "Export kept media and projects to a ZIP file", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.chooseBackupDocument(false)", "visibility": "UNLOCKED_SCOPE_MENU"},
+            "operation_ref": "backup.file.export",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.file.restore",
+            "semantics": {"role": "button", "name": "Restore backup", "description": "Restore media and projects from a QuickCam ZIP file", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.chooseBackupDocument(true)", "visibility": "UNLOCKED_SCOPE_MENU"},
+            "operation_ref": "backup.file.restore",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.folder.choose",
+            "semantics": {"role": "button", "name": "Choose backup folder", "description": "Grant QuickCam access to a folder through Android", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.chooseBackupFolder", "visibility": "UNLOCKED_SCOPE_MENU"},
+            "operation_ref": "backup.folder.choose",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.folder.export",
+            "semantics": {"role": "button", "name": "Back up Kept to folder", "description": "Export and verify kept media in the selected folder", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.backupKeptToFolder", "visibility": "UNLOCKED_WITH_FOLDER"},
+            "operation_ref": "backup.folder.export",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.folder.disconnect",
+            "semantics": {"role": "button", "name": "Disconnect backup folder", "description": "Remove the selected backup folder grant", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.disconnectBackupFolder", "visibility": "UNLOCKED_WITH_FOLDER"},
+            "operation_ref": "backup.folder.disconnect",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.live.toggle",
+            "semantics": {"role": "button", "name": "Live video backup", "description": "Toggle segmented backup during video recording", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.live_video_backup", "initial_value": false, "visibility": "UNLOCKED_WITH_FOLDER"},
+            "operation_ref": "backup.live.toggle",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "backup.live.restore",
+            "semantics": {"role": "button", "name": "Restore latest live video", "description": "Verify and reassemble the latest complete segmented recording", "focusable": true, "actions": ["activate"]},
+            "props": {"android_binding": "QuickCamActivity.restoreLatestLiveVideo", "visibility": "UNLOCKED_WITH_FOLDER"},
+            "operation_ref": "backup.live.restore",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.filter",
+            "semantics": {
+              "role": "button",
+              "name": "Media and capture mode filter",
+              "description": "Filter the visible media roll",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "filterButton",
+              "values": [
+                "All",
+                "Photo",
+                "Video",
+                "Single Shot",
+                "Burst",
+                "Interval",
+                "Stop Motion",
+                "Merged Burst",
+                "Albums"
+              ],
+              "initial_value": "All",
+              "expanded_filter_pages": "CACHED_PER_SCOPE",
+              "predraw_photo_video_after_all": true,
+              "secure_launch": "HIDDEN_UNTIL_UNLOCK"
+            },
+            "operation_ref": "review.filter",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "camera.switch",
+            "semantics": {
+              "role": "button",
+              "name": "Switch to face or rear camera",
+              "description": "Show the destination camera on two centered lines",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "switchButton"
+            },
+            "operation_ref": "camera.switch",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "capture.shutter",
+            "semantics": {
+              "role": "button",
+              "name": "Photo shutter",
+              "description": "Capture a photo, burst, interval or stop motion frame, or one merged photo",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "photoButton",
+              "orientation_source": "DEVICE_SENSOR_WITH_DISPLAY_FALLBACK",
+              "photo_icon_orientation": "ANIMATED_UPRIGHT",
+              "regular_label": "Take Photo",
+              "volume_key_context": "CAMERA_ONLY"
+            },
+            "operation_ref": "capture.shutter",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "capture.mode",
+            "semantics": {
+              "role": "button",
+              "name": "Single, Burst, Interval, Stop Motion or Merged Burst mode",
+              "description": "Tap to cycle modes; hold and slide for a count",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "modeButton",
+              "values": [
+                6,
+                10,
+                20,
+                30
+              ],
+              "policy_commands": [
+                1,
+                4,
+                5,
+                7,
+                8
+              ],
+              "capture_modes": [
+                "Single",
+                "Burst",
+                "Interval",
+                "Stop Motion",
+                "Merged Burst"
+              ],
+              "interval_ms": [
+                250,
+                500,
+                1000,
+                2000
+              ],
+              "merged_counts": [
+                3,
+                7,
+                10,
+                20,
+                30
+              ],
+              "merged_output_count": 1,
+              "initial_icon": "CAMERA",
+              "hud_binding": "hudCountButton"
+            },
+            "operation_ref": "capture.mode",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "video.toggle",
+            "semantics": {
+              "role": "button",
+              "name": "Video",
+              "description": "Start or stop video recording",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "videoButton",
+              "policy_command_when_starting": 3,
+              "orientation_at_start": "DEVICE_SENSOR_WITH_DISPLAY_FALLBACK",
+              "regular_label": "Start Video"
+            },
+            "operation_ref": "video.toggle",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "video.pause",
+            "semantics": {
+              "role": "button",
+              "name": "Pause or resume recording",
+              "description": "Pause or resume the active video recording",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "pauseButton"
+            },
+            "operation_ref": "video.pause",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "camera.preview.focus",
+            "semantics": {
+              "role": "button",
+              "name": "Focus at point",
+              "description": "Tap preview to focus on the touched area",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "preview",
+              "gesture": "TAP",
+              "requires_camera_af_regions": true
+            },
+            "operation_ref": "camera.preview.focus",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "camera.hud.toggle",
+            "semantics": {
+              "role": "button",
+              "name": "Toggle camera HUD",
+              "description": "Hold preview to show or hide camera settings",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "preview",
+              "gesture": "LONG_PRESS",
+              "initial_visibility": "HIDDEN"
+            },
+            "operation_ref": "camera.hud.toggle",
+            "children": []
+          },
+          {
+            "kind": "PANEL",
+            "node_id": "camera.hud",
+            "semantics": {
+              "role": "group",
+              "name": "Camera HUD",
+              "description": "",
+              "focusable": false,
+              "actions": []
+            },
+            "props": {
+              "android_binding": "hud",
+              "initial_visibility": "HIDDEN",
+              "toggle_gesture": "LONG_PRESS_PREVIEW",
+              "layout": "OPAQUE_EDGE_BUTTONS_TOP_HALF",
+              "mode_controls": {
+                "Single": [
+                  "photo_quality",
+                  "video_quality",
+                  "grid",
+                  "close"
+                ],
+                "Burst": [
+                  "photo_quality",
+                  "video_quality",
+                  "count",
+                  "grid",
+                  "close"
+                ],
+                "Interval": [
+                  "photo_quality",
+                  "video_quality",
+                  "count",
+                  "spacing",
+                  "grid",
+                  "close"
+                ],
+                "Stop Motion": [
+                  "photo_quality",
+                  "video_quality",
+                  "open_project",
+                  "new_project",
+                  "opacity",
+                  "close"
+                ],
+                "Merged Burst": [
+                  "photo_quality",
+                  "video_quality",
+                  "count",
+                  "grid",
+                  "close"
+                ]
+              }
+            },
+            "children": [
+              {
+                "kind": "BUTTON",
+                "node_id": "camera.photo.quality",
+                "semantics": {
+                  "role": "button",
+                  "name": "Photo quality",
+                  "description": "Choose 4 or 12 megapixel capture",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudPhotoButton",
+                  "values_mp": [
+                    4,
+                    12
+                  ]
+                },
+                "operation_ref": "camera.photo.quality",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "camera.video.quality",
+                "semantics": {
+                  "role": "button",
+                  "name": "Video quality",
+                  "description": "Choose 720p or 1080p capture",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudVideoButton",
+                  "values_height": [
+                    720,
+                    1080
+                  ]
+                },
+                "operation_ref": "camera.video.quality",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "capture.interval",
+                "semantics": {
+                  "role": "button",
+                  "name": "Interval spacing",
+                  "description": "Choose spacing between Interval mode shots",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudIntervalButton",
+                  "values_ms": [
+                    250,
+                    500,
+                    1000,
+                    2000
+                  ],
+                  "policy_command": 6
+                },
+                "operation_ref": "capture.interval",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "camera.grid",
+                "semantics": {
+                  "role": "button",
+                  "name": "Composition grid",
+                  "description": "Toggle thirds grid",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudGridButton"
+                },
+                "operation_ref": "camera.grid",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "capture.motion.preview",
+                "semantics": {
+                  "role": "button",
+                  "name": "Open Stop Motion project",
+                  "description": "Open the current Stop Motion project editor",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "showMotionPreview",
+                  "max_frames": 24,
+                  "frame_interval_ms": 250
+                },
+                "operation_ref": "capture.motion.preview",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "camera.hud.close",
+                "semantics": {
+                  "role": "button",
+                  "name": "Close HUD",
+                  "description": "Hide camera HUD",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hud"
+                },
+                "operation_ref": "camera.hud.close",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "capture.motion.new",
+                "semantics": {
+                  "role": "button",
+                  "name": "New Stop Motion project",
+                  "description": "Begin a new Stop Motion capture project",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudNewProjectButton"
+                },
+                "operation_ref": "capture.motion.new",
+                "children": []
+              },
+              {
+                "kind": "BUTTON",
+                "node_id": "camera.hud.opacity",
+                "semantics": {
+                  "role": "button",
+                  "name": "Stop Motion opacity",
+                  "description": "Slide vertically to adjust the live onion skin; tap to toggle",
+                  "focusable": true,
+                  "actions": [
+                    "activate"
+                  ]
+                },
+                "props": {
+                  "android_binding": "hudOpacityButton",
+                  "gesture": "VERTICAL_DRAG_LIVE",
+                  "range_percent": [
+                    0,
+                    100
+                  ],
+                  "initial_percent": 28,
+                  "persistent_preference": "ghost_opacity"
+                },
+                "operation_ref": "camera.hud.opacity",
+                "children": []
+              }
+            ]
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.gallery.position",
+            "semantics": {
+              "role": "button",
+              "name": "Gallery position",
+              "description": "Drag the gallery with direct movement; settle at camera, strip or full gallery",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "setGalleryPosition",
+              "positions": [
+                "Camera",
+                "Strip",
+                "Gallery"
+              ],
+              "initial": "Strip",
+              "compact_capture": "Circular photo button; hold for Record; pause, resume or stop video",
+              "drag_feedback": "TRACKS_POINTER",
+              "strip_drag_area": "EXCLUDES_ACTION_BUTTONS",
+              "media_scroll_precedence": "CONTENT_SCROLL",
+              "preserve_unchanged_gallery": true,
+              "back_from_full": "STRIP",
+              "back_from_strip_or_camera": "QUIT_CONFIRMATION",
+              "quit_dialog": [
+                "Mosaic QuickCam",
+                "Quit",
+                "Cancel"
+              ],
+              "quit_dialog_style": "CENTERED_CAMERA_CARD",
+              "compact_icon_orientation": "ANIMATED_UPRIGHT",
+              "compact_landscape_position": "LEFT_OR_RIGHT",
+              "secure_launch": "CAMERA_OR_NOW_STRIP_ONLY",
+              "unlock_transition": "ADD_FULL_CONTROLS_AND_LOAD_RECENT",
+              "full_gallery_pull": "TOP_HEADER_AT_ANY_SCROLL",
+              "blank_gallery_pull": "WHEN_GRID_FITS",
+              "first_open": "PREWARM_AND_DEFER_RENDER_UNTIL_SETTLED"
+            },
+            "operation_ref": "review.gallery.position",
+            "children": []
+          },
+          {
+            "kind": "PANEL",
+            "node_id": "review.project.gallery",
+            "semantics": {
+              "role": "group",
+              "name": "Project gallery",
+              "description": "Grouped capture projects and photo albums",
+              "focusable": false,
+              "actions": []
+            },
+            "props": {
+              "android_binding": "QuickCamActivity.synchronizeProjects",
+              "persistent_catalog": "quickcam-projects.json",
+              "project_kinds": [
+                "BURST",
+                "INTERVAL",
+                "STOP_MOTION",
+                "ALBUM"
+              ],
+              "member_visibility": "GROUPED_TILE",
+              "video_badge_style": "THUMBNAIL_OVERLAY",
+              "tile_badges": [
+                "VIDEO",
+                "BURST",
+                "INTERVAL",
+                "STOP_MOTION",
+                "MERGED",
+                "FOLDER"
+              ],
+              "secure_launch": "CURRENT_SESSION_ONLY"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "kind": "PANEL",
+        "node_id": "quickcam.review",
+        "semantics": {
+          "role": "group",
+          "name": "Photo and video review",
+          "description": "Review the visible Now, Gallery or Kept roll; hidden on secure launch",
+          "focusable": false,
+          "actions": []
+        },
+        "props": {
+          "android_binding": "review",
+          "secure_launch": "CURRENT_SESSION_ONLY",
+          "unified_media_preview": true,
+          "volume_keys": "MUSIC_VOLUME",
+          "project_editor_entry": "EDIT_BUTTON",
+          "navigable_kinds": [
+            "PHOTO",
+            "VIDEO",
+            "BURST",
+            "INTERVAL",
+            "STOP_MOTION",
+            "MERGED",
+            "ALBUM"
+          ]
+        },
+        "children": [
+          {
+            "kind": "BUTTON",
+            "node_id": "review.previous",
+            "semantics": {
+              "role": "button",
+              "name": "Previous item",
+              "description": "Review previous photo or video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "previous"
+            },
+            "operation_ref": "review.previous",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.next",
+            "semantics": {
+              "role": "button",
+              "name": "Next item",
+              "description": "Review next photo or video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "next"
+            },
+            "operation_ref": "review.next",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.keep",
+            "semantics": {
+              "role": "button",
+              "name": "Mark as Keep",
+              "description": "Mark or unmark this photo or video as keep",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "keep"
+            },
+            "operation_ref": "review.keep",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.close",
+            "semantics": {
+              "role": "button",
+              "name": "Close review",
+              "description": "Close photo or video review",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "close"
+            },
+            "operation_ref": "review.close",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.video.play",
+            "semantics": {
+              "role": "button",
+              "name": "Play video",
+              "description": "Play the selected video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "play"
+            },
+            "operation_ref": "review.video.play",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.video.pause",
+            "semantics": {
+              "role": "button",
+              "name": "Pause video",
+              "description": "Pause video playback",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "pause"
+            },
+            "operation_ref": "review.video.pause",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.video.stop",
+            "semantics": {
+              "role": "button",
+              "name": "Stop video",
+              "description": "Stop video playback",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "stop"
+            },
+            "operation_ref": "review.video.stop",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.open",
+            "semantics": {
+              "role": "button",
+              "name": "Edit photo",
+              "description": "Open non-destructive photo editor",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "showEditor"
+            },
+            "operation_ref": "review.edit.open",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.preview.play",
+            "semantics": {
+              "role": "button",
+              "name": "Play sequence preview",
+              "description": "Play a Burst, Interval, Stop Motion or album sequence",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "SequencePreviewView.play",
+              "retains_previous_frame": true
+            },
+            "operation_ref": "review.project.preview.play",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.preview.stop",
+            "semantics": {
+              "role": "button",
+              "name": "Stop sequence preview",
+              "description": "Stop the sequence and return to its first frame",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "SequencePreviewView.stop"
+            },
+            "operation_ref": "review.project.preview.stop",
+            "children": []
+          }
+        ]
+      },
+      {
+        "kind": "PANEL",
+        "node_id": "quickcam.editor",
+        "semantics": {
+          "role": "group",
+          "name": "Photo editor",
+          "description": "",
+          "focusable": false,
+          "actions": []
+        },
+        "props": {
+          "android_binding": "editor",
+          "secure_launch": "HIDDEN",
+          "initial_visibility": "HIDDEN"
+        },
+        "children": [
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.crop",
+            "semantics": {
+              "role": "button",
+              "name": "Crop",
+              "description": "Cycle full, center square and center four by three",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "editorCrop"
+            },
+            "operation_ref": "review.edit.crop",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.rotate",
+            "semantics": {
+              "role": "button",
+              "name": "Rotate",
+              "description": "Rotate clockwise by ninety degrees",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "editorTurns"
+            },
+            "operation_ref": "review.edit.rotate",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.look",
+            "semantics": {
+              "role": "button",
+              "name": "Look",
+              "description": "Cycle original, mono, warm and cool",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "editorLook"
+            },
+            "operation_ref": "review.edit.look",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.save",
+            "semantics": {
+              "role": "button",
+              "name": "Save copy",
+              "description": "Save edited photo as a new MediaStore image",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "saveDerived",
+              "retains_original": true
+            },
+            "operation_ref": "review.edit.save",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.edit.cancel",
+            "semantics": {
+              "role": "button",
+              "name": "Cancel",
+              "description": "Close editor without saving",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "closeEditor"
+            },
+            "operation_ref": "review.edit.cancel",
+            "children": []
+          }
+        ]
+      },
+      {
+        "kind": "PANEL",
+        "node_id": "quickcam.project.editor",
+        "semantics": {
+          "role": "group",
+          "name": "Project and video editor",
+          "description": "Timeline playback and project frame management",
+          "focusable": false,
+          "actions": []
+        },
+        "props": {
+          "android_binding": "ProjectEditorView",
+          "secure_launch": "CURRENT_SESSION_ONLY",
+          "initial_visibility": "HIDDEN",
+          "frame_preview_cache_mb": 24,
+          "keep_previous_frame_during_decode": true,
+          "volume_keys": "MUSIC_VOLUME",
+          "draft_persistence": "SAVE_DISCARD_CANCEL_ON_EXIT"
+        },
+        "children": [
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.open",
+            "semantics": {
+              "role": "button",
+              "name": "Edit project or video",
+              "description": "Open the full editor from the media preview",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "showProjectEditor",
+              "entry": "REVIEW_EDIT"
+            },
+            "operation_ref": "review.project.open",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.play",
+            "semantics": {
+              "role": "button",
+              "name": "Play",
+              "description": "Play project frames or video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.play"
+            },
+            "operation_ref": "review.project.play",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.pause",
+            "semantics": {
+              "role": "button",
+              "name": "Pause",
+              "description": "Pause project frames or video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.pause"
+            },
+            "operation_ref": "review.project.pause",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.loop",
+            "semantics": {
+              "role": "button",
+              "name": "Loop playback",
+              "description": "Toggle continuous project or video playback",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.toggleLoop",
+              "initial": true
+            },
+            "operation_ref": "review.project.loop",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.seek",
+            "semantics": {
+              "role": "button",
+              "name": "Seek",
+              "description": "Seek within the project timeline or video",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.seek"
+            },
+            "operation_ref": "review.project.seek",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.timing",
+            "semantics": {
+              "role": "button",
+              "name": "Frame timing",
+              "description": "Choose project frame or slide duration",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.timing"
+            },
+            "operation_ref": "review.project.timing",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.frame_menu",
+            "semantics": {
+              "role": "button",
+              "name": "Frame actions",
+              "description": "Duplicate, remove, delete with confirmation, or inspect a frame",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "ProjectEditorView.frameMenu"
+            },
+            "operation_ref": "review.project.frame_menu",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.save",
+            "semantics": {
+              "role": "button",
+              "name": "Save project changes",
+              "description": "Persist draft frame and timing changes when leaving the editor",
+              "focusable": true,
+              "actions": ["activate"]
+            },
+            "props": {"android_binding": "ProjectEditorView.requestLeave.save", "visibility": "DIRTY_EXIT_DIALOG"},
+            "operation_ref": "review.project.save",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.discard",
+            "semantics": {
+              "role": "button",
+              "name": "Discard project changes",
+              "description": "Leave the editor without persisting draft changes",
+              "focusable": true,
+              "actions": ["activate"]
+            },
+            "props": {"android_binding": "ProjectEditorView.requestLeave.discard", "visibility": "DIRTY_EXIT_DIALOG"},
+            "operation_ref": "review.project.discard",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.project.cancel_exit",
+            "semantics": {
+              "role": "button",
+              "name": "Cancel leaving editor",
+              "description": "Continue editing the project draft",
+              "focusable": true,
+              "actions": ["activate"]
+            },
+            "props": {"android_binding": "ProjectEditorView.requestLeave.cancel", "visibility": "DIRTY_EXIT_DIALOG"},
+            "operation_ref": "review.project.cancel_exit",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.album.create",
+            "semantics": {
+              "role": "button",
+              "name": "Create Photo Album",
+              "description": "Group two photos in a new album after a drag",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "QuickCamActivity.createAlbum"
+            },
+            "operation_ref": "review.album.create",
+            "children": []
+          },
+          {
+            "kind": "BUTTON",
+            "node_id": "review.album.add",
+            "semantics": {
+              "role": "button",
+              "name": "Add to Photo Album",
+              "description": "Add a dragged photo to an album",
+              "focusable": true,
+              "actions": [
+                "activate"
+              ]
+            },
+            "props": {
+              "android_binding": "QuickCamActivity.addToAlbum"
+            },
+            "operation_ref": "review.album.add",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "authority_effect": "NONE"
+}

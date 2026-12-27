@@ -1,0 +1,70 @@
+plugins { id 'com.android.application' }
+
+def releaseSigningKeys = [
+        'QUICKCAM_KEYSTORE_PATH',
+        'QUICKCAM_STORE_PASSWORD',
+        'QUICKCAM_KEY_ALIAS',
+        'QUICKCAM_KEY_PASSWORD'
+]
+def releaseTaskRequested = gradle.startParameter.taskNames.any { task ->
+    task.tokenize(':').last().toLowerCase(java.util.Locale.ROOT).contains('release')
+}
+def releaseSigningReady = releaseSigningKeys.every { key -> System.getenv(key)?.trim() }
+android {
+    namespace 'com.mosaic.quickcam'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.mosaic.quickcam'
+        minSdk 29
+        targetSdk 35
+        versionCode 47
+        versionName '0.12.2'
+    }
+
+    signingConfigs {
+        if (releaseSigningReady) {
+            release {
+                storeFile file(System.getenv('QUICKCAM_KEYSTORE_PATH'))
+                storePassword System.getenv('QUICKCAM_STORE_PASSWORD')
+                keyAlias System.getenv('QUICKCAM_KEY_ALIAS')
+                keyPassword System.getenv('QUICKCAM_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (releaseSigningReady) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+if (releaseTaskRequested && !releaseSigningReady) {
+    throw new GradleException('Release signing is required. Set the QUICKCAM_KEYSTORE_PATH, QUICKCAM_STORE_PASSWORD, QUICKCAM_KEY_ALIAS and QUICKCAM_KEY_PASSWORD environment variables.')
+}
+
+tasks.register('compileCoreCheck', JavaCompile) {
+    source files('src/main/java/com/mosaic/quickcam/core/QuickCamPolicy.java',
+            'src/main/java/com/mosaic/quickcam/core/QuickCamBackupPolicy.java',
+            'src/main/java/com/mosaic/quickcam/core/QuickCamOrientation.java',
+            'src/main/java/com/mosaic/quickcam/core/PhotoTools.java',
+            'src/coreTest/java/com/mosaic/quickcam/core/QuickCamPolicyCheck.java',
+            'src/coreTest/java/com/mosaic/quickcam/core/QuickCamBackupPolicyCheck.java',
+            'src/coreTest/java/com/mosaic/quickcam/core/PhotoToolsCheck.java',
+            'src/coreTest/java/com/mosaic/quickcam/core/QuickCamPolicyProbe.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('coreCheck/classes')
+    options.release = 17
+}
+
+tasks.register('checkCore', JavaExec) {
+    dependsOn 'compileCoreCheck'
+    classpath = files(layout.buildDirectory.dir('coreCheck/classes'))
+    mainClass = 'com.mosaic.quickcam.core.QuickCamPolicyCheck'
+}

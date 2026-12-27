@@ -1,0 +1,14 @@
+.gradle/
+.gradle-home/
+.android-home/
+.idea/
+**/build/
+local.properties
+*.iml
+*.apk
+*.jks
+*.keystore
+*.p12
+*.qcbak.zip
+.env
+dist/

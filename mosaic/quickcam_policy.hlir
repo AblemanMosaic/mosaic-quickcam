@@ -1,0 +1,92 @@
+; Tessera (profile sh2) generated from Calima by calima/calima.mjs. Entry function: quickcam_policy.
+; Input: the input bytes, at most 3. Output: the bytes written; the result is their number.
+(module calima_quickcam_policy (profile sh2) (entry main) (fuel 1000) (effects bounded_stream) (input 3) (output 30)
+  (fn c_quickcam_policy (params) (locals (v_operation u64) (v_value u64) (v_flag u64) (v_result u64) (v_index u64)) (returns u64)
+    (block
+      (require (eq (len input) (u64 3)) 13)
+      (require (andthen (not (lt (cast u64 (get input byte (u64 0))) (u64 1))) (not (lt (u64 8) (cast u64 (get input byte (u64 0)))))) 13)
+      (require (orelse (orelse (orelse (orelse (not (eq (cast u64 (get input byte (u64 0))) (u64 4))) (eq (cast u64 (get input byte (u64 1))) (u64 6))) (eq (cast u64 (get input byte (u64 1))) (u64 10))) (eq (cast u64 (get input byte (u64 1))) (u64 20))) (eq (cast u64 (get input byte (u64 1))) (u64 30))) 13)
+      (require (orelse (orelse (orelse (orelse (orelse (not (eq (cast u64 (get input byte (u64 0))) (u64 8))) (eq (cast u64 (get input byte (u64 1))) (u64 3))) (eq (cast u64 (get input byte (u64 1))) (u64 7))) (eq (cast u64 (get input byte (u64 1))) (u64 10))) (eq (cast u64 (get input byte (u64 1))) (u64 20))) (eq (cast u64 (get input byte (u64 1))) (u64 30))) 13)
+      (assign v_operation (cast u64 (get input byte (u64 0))))
+      (assign v_value (cast u64 (get input byte (u64 1))))
+      (assign v_flag (cast u64 (get input byte (u64 2))))
+      (assign v_result (u64 6))
+      (assign v_index (u64 0))
+      (if (orelse (eq v_operation (u64 1)) (eq v_operation (u64 2)))
+        (block
+          (if (orelse (orelse (orelse (eq v_value (u64 6)) (eq v_value (u64 10))) (eq v_value (u64 20))) (eq v_value (u64 30)))
+            (block
+              (assign v_result v_value))
+            (block))
+          (if (eq v_operation (u64 2))
+            (block
+              (if (eq v_result (u64 6))
+                (block
+                  (assign v_result (u64 10)))
+                (block
+                  (if (eq v_result (u64 10))
+                    (block
+                      (assign v_result (u64 20)))
+                    (block
+                      (if (eq v_result (u64 20))
+                        (block
+                          (assign v_result (u64 30)))
+                        (block
+                          (assign v_result (u64 6)))))))))
+            (block))
+          (put output byte (u64 0) (cast u8 (lshr (cmul v_result (u64 72057594037927936)) (u64 56))))
+          (return (u64 1)))
+        (block))
+      (if (eq v_operation (u64 3))
+        (block
+          (assign v_result (u64 1))
+          (if (not (eq v_value (u64 0)))
+            (block
+              (assign v_result (u64 2)))
+            (block
+              (if (not (eq v_flag (u64 0)))
+                (block
+                  (assign v_result (u64 3)))
+                (block))))
+          (put output byte (u64 0) (cast u8 (lshr (cmul v_result (u64 72057594037927936)) (u64 56))))
+          (return (u64 1)))
+        (block))
+      (if (eq v_operation (u64 5))
+        (block
+          (assign v_result (u64 0))
+          (if (lt v_value (u64 4))
+            (block
+              (assign v_result (cadd v_value (u64 1))))
+            (block))
+          (put output byte (u64 0) (cast u8 (lshr (cmul v_result (u64 72057594037927936)) (u64 56))))
+          (return (u64 1)))
+        (block))
+      (if (eq v_operation (u64 6))
+        (block
+          (assign v_result (u64 2))
+          (if (andthen (not (lt v_value (u64 1))) (not (lt (u64 4) v_value)))
+            (block
+              (assign v_result v_value))
+            (block))
+          (put output byte (u64 0) (cast u8 (lshr (cmul v_result (u64 72057594037927936)) (u64 56))))
+          (return (u64 1)))
+        (block))
+      (if (eq v_operation (u64 7))
+        (block
+          (assign v_result (u64 3))
+          (if (orelse (orelse (orelse (orelse (eq v_value (u64 3)) (eq v_value (u64 7))) (eq v_value (u64 10))) (eq v_value (u64 20))) (eq v_value (u64 30)))
+            (block
+              (assign v_result v_value))
+            (block))
+          (put output byte (u64 0) (cast u8 (lshr (cmul v_result (u64 72057594037927936)) (u64 56))))
+          (return (u64 1)))
+        (block))
+      (for 30 v_index (u64 0) v_value
+        (block
+          (put output byte v_index (cast u8 (lshr (cmul v_index (u64 72057594037927936)) (u64 56))))))
+      (return v_value)))
+  (fn main (params) (locals (r u64)) (returns u64)
+    (block
+      (assign r (call c_quickcam_policy))
+      (require (not (lt (u64 30) r)) 14)
+      (return r))))
